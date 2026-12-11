@@ -11,12 +11,17 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Stream;
 
 /**
  * This class is a simple application that writes a random number on a file.
@@ -46,6 +51,8 @@ public class BadIOGUI {
         canvas.add(write, BorderLayout.CENTER);
         frame.setContentPane(canvas);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // 1
+
         /*
          * Handlers
          */
@@ -69,6 +76,32 @@ public class BadIOGUI {
                 }
             }
         );
+
+        //Ex 01.01
+        JPanel ex1panel = new JPanel();
+        ex1panel.setLayout(new BoxLayout(ex1panel, BoxLayout.PAGE_AXIS));
+        ex1panel.add(write, BoxLayout.X_AXIS);
+        //frame.add(ex1panel);
+        frame.setContentPane(ex1panel);
+
+        //Ex 01.02
+        JButton read = new JButton("Read from file");
+        ex1panel.add(read);
+        read.addActionListener( e -> {
+            System.out.println("read button pressed !!!!!");
+            try (InputStream myfile = new FileInputStream(PATH)) {
+                IO.println(myfile.read());
+            } catch (final FileNotFoundException e1) {
+                IO.println("file not found");
+            } catch (final IOException e1) {
+                IO.println("couldn't read from file");
+            }
+            
+        });
+
+        //Ex 01.03
+
+
     }
 
     private void display() {
@@ -90,6 +123,7 @@ public class BadIOGUI {
          * on screen. Results may vary, but it is generally the best choice.
          */
         frame.setLocationByPlatform(true);
+        frame.pack();
         /*
          * OK, ready to push the frame onscreen
          */
