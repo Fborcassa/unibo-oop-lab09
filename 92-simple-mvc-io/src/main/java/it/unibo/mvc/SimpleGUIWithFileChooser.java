@@ -3,12 +3,14 @@ package it.unibo.mvc;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.io.FileNotFoundException;
 
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 /**
@@ -23,17 +25,21 @@ public final class SimpleGUIWithFileChooser{
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout());
-        frame.add(panel);
+        final JTextArea textarea = new JTextArea();
+        final JButton save = new JButton("SAVE");
+        save.addActionListener( e -> {
+            try {
+                controller.writeOnFile(textarea.getText());
+            } catch (FileNotFoundException e1) {
+                IO.println("file not found");
+            }
+        });
         final JPanel upperpanel = new JPanel();
         upperpanel.setLayout(new BorderLayout());
-        panel.add(upperpanel, BorderLayout.NORTH);
         final JTextField textfield = new JTextField();
         textfield.setText(controller.getCurrentFile().getAbsolutePath());
         textfield.setEditable(false);
-        //TODO textfield show current file ????
-        upperpanel.add(textfield, BorderLayout.CENTER);
         final JButton browsebutton = new JButton("Browse...");
-        upperpanel.add(browsebutton, BorderLayout.LINE_END);
         browsebutton.addActionListener((e) -> {
             JFileChooser fc = new JFileChooser();
             switch (fc.showSaveDialog(browsebutton)) {
@@ -51,6 +57,14 @@ public final class SimpleGUIWithFileChooser{
             }
         });
 
+        //GUI assemble
+        frame.add(panel);
+        panel.add(textarea, BorderLayout.CENTER);
+        panel.add(save, BorderLayout.SOUTH);
+        panel.add(upperpanel, BorderLayout.NORTH);
+        upperpanel.add(textfield, BorderLayout.CENTER);
+        upperpanel.add(browsebutton, BorderLayout.LINE_END);
+
         
 
     }
@@ -59,8 +73,6 @@ public final class SimpleGUIWithFileChooser{
         final SimpleGUIWithFileChooser myGui = new SimpleGUIWithFileChooser(new Controller());
         myGui.display();
     }
-
-    //TODO fix copy-paste in display and main
 
     private void display() {
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();

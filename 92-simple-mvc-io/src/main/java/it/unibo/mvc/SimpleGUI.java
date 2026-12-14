@@ -16,7 +16,7 @@ import java.io.FileNotFoundException;
  */
 public final class SimpleGUI {
 
-    private final static JFrame frame = new JFrame("Simplest GUI ever");
+    private final JFrame frame = new JFrame("Simplest GUI ever");
     private static final int PROPORTION = 2;
 
     public static void main(String args[]){
@@ -27,9 +27,8 @@ public final class SimpleGUI {
     private SimpleGUI(Controller controller){
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         final JPanel panel = new JPanel();
-        panel.setLayout(new BorderLayout());
         final JTextArea textarea = new JTextArea();
-        panel.add(textarea, BorderLayout.CENTER);
+        panel.setLayout(new BorderLayout());
         final JButton button = new JButton("SAVE");
         button.addActionListener( e -> {
             try {
@@ -38,18 +37,22 @@ public final class SimpleGUI {
                 IO.println("file not found");
             }
         });
-        frame.add(button, BorderLayout.SOUTH);
-    }
 
-    private void display() {
+        //GUI assemble
+        panel.add(textarea, BorderLayout.CENTER);
+        panel.add(button, BorderLayout.SOUTH);
+        frame.setContentPane(panel);
+
+        //frame dimensions
         final Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
         final int sw = (int) screen.getWidth();
         final int sh = (int) screen.getHeight();
 
         frame.setSize(sw / PROPORTION, sh / PROPORTION);
         frame.setLocationByPlatform(true);
-        //frame.pack vabbè
+    }
 
+    private void display() {
         frame.setVisible(true);
     }
 
