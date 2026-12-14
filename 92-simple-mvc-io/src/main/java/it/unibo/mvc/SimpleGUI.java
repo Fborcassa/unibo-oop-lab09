@@ -29,7 +29,7 @@ public final class SimpleGUI {
         final JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout());
         final JTextArea textarea = new JTextArea();
-        panel.add(textarea, BorderLayout.AFTER_LAST_LINE);
+        panel.add(textarea, BorderLayout.CENTER);
         final JButton button = new JButton("SAVE");
         button.addActionListener( e -> {
             try {
