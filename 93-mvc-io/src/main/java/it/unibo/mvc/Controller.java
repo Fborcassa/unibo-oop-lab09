@@ -17,10 +17,10 @@ public interface Controller {
     void setNextString(String s);
 
     /**
-     * prints the string set in the class. 
-     * Prints nothing if the string was not set.
+     * returns the previously set string.
+     * @return the string set previously.
      */
-    void printSetString();
+    String getSetString();
 
     /**
      * returns a list of all previously printed strings.

@@ -9,19 +9,12 @@ import java.util.Objects;
  */
 public final class SimpleController implements Controller {
 
-    private String cString;
-    private List<String> history = new ArrayList<>();
+    private String cString = null;
+    private final List<String> history = new ArrayList<>();
 
     @Override
     public void setNextString(String s) {
-        Objects.requireNonNull(s);
-        this.cString = s;
-    }
-
-    @Override
-    public void printSetString() {
-        IO.println(this.cString);
-        history.add(this.cString);
+        this.cString = Objects.requireNonNull(s, "no null values accepted");
     }
 
     @Override
@@ -31,10 +24,16 @@ public final class SimpleController implements Controller {
 
     @Override
     public void printCurrentString() {
-        if(cString == null) {
+        if(this.cString == null) {
             throw new IllegalStateException("no string was previously set");
         }
         IO.println(this.cString);
+        history.add(this.cString);
+    }
+
+    @Override
+    public String getSetString() {
+        return this.cString;
     }
 
 }
